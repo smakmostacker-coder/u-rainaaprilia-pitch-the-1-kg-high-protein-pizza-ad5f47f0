@@ -28,6 +28,12 @@ if (!ENTRY.endsWith(".")) {
 if (ENTRY.trim() !== ENTRY || ENTRY.trim().length === 0) {
   throw new Error("entry must not be only whitespace or padded");
 }
+if (ENTRY.includes("  ")) {
+  throw new Error("entry must not contain double spaces");
+}
+if (ENTRY.includes("\t")) {
+  throw new Error("entry must not contain tab characters");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
